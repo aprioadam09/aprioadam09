@@ -35,7 +35,7 @@ def _http_json(url: str, payload: dict[str, Any] | None = None) -> dict[str, Any
         return json.loads(resp.read().decode("utf-8"))
 
 
-EXCLUDED_LANGUAGES = {"Jupyter Notebook", "C", "HTML", "CSS", "Shell", "Makefile"}
+CORE_LANGUAGES = {"Python", "TypeScript", "JavaScript", "SQL"}
 DEFAULT_TOP_LANGS = "Python · TypeScript · JavaScript"
 
 
@@ -82,7 +82,7 @@ def fetch_github_stats() -> dict[str, Any]:
             for node in repo_nodes:
                 total_stars += node.get("stargazerCount", 0)
                 lang = (node.get("primaryLanguage") or {}).get("name")
-                if lang and lang not in EXCLUDED_LANGUAGES:
+                if lang and lang in CORE_LANGUAGES:
                     lang_counts[lang] = lang_counts.get(lang, 0) + 1
             top_langs = [k for k, _ in sorted(lang_counts.items(), key=lambda kv: -kv[1])[:3]]
             for fallback_lang in ("Python", "TypeScript", "JavaScript"):
@@ -113,7 +113,7 @@ def fetch_github_stats() -> dict[str, Any]:
             lang_counts: dict[str, int] = {}
             for r in repos:
                 lang = r.get("language")
-                if not r.get("fork") and lang and lang not in EXCLUDED_LANGUAGES:
+                if not r.get("fork") and lang and lang in CORE_LANGUAGES:
                     lang_counts[lang] = lang_counts.get(lang, 0) + 1
             top_langs = [k for k, _ in sorted(lang_counts.items(), key=lambda kv: -kv[1])[:3]]
             for fallback_lang in ("Python", "TypeScript", "JavaScript"):
