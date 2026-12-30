@@ -78,13 +78,13 @@
       <rect width="144" height="74" rx="4" fill="#221B15" stroke="#3A2D22" stroke-width="1"/>
       <rect x="0" y="0" width="3" height="74" rx="1.5" fill="#EE7D26"/>
       <text x="14" y="21" class="mono-xs" fill="#85735F">01 // REPOS</text>
-      <text x="14" y="55" class="metric-val" fill="#F3EAD9">8</text>
+      <text x="14" y="55" class="metric-val" fill="#F3EAD9">19</text>
     </g>
     <g transform="translate(182, 258)">
       <rect width="144" height="74" rx="4" fill="#221B15" stroke="#3A2D22" stroke-width="1"/>
       <rect x="0" y="0" width="3" height="74" rx="1.5" fill="#EE7D26"/>
       <text x="14" y="21" class="mono-xs" fill="#85735F">02 // COMMITS</text>
-      <text x="14" y="55" class="metric-val" fill="#F3EAD9">520</text>
+      <text x="14" y="55" class="metric-val" fill="#F3EAD9">243</text>
     </g>
     <g transform="translate(336, 258)">
       <rect width="144" height="74" rx="4" fill="#221B15" stroke="#3A2D22" stroke-width="1"/>
