@@ -29,9 +29,17 @@
   <!-- Top Terminal Bar -->
   <path d="M 11 1 H 889 A 10 10 0 0 1 899 11 V 42 H 1 V 11 A 10 10 0 0 1 11 1 Z" fill="#E9DEC9"/>
   <line x1="1" y1="42" x2="899" y2="42" stroke="#CBB99F" stroke-width="1"/>
-  <rect x="18" y="14" width="14" height="14" rx="2" fill="#C85A17"/>
-  <text x="25" y="24.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="800" fill="#F6EFE2">A</text>
-  <text x="42" y="25.5" class="topbar-txt" fill="#1C1611">AAT CHRONICLE // VARIANT DOSSIER</text>
+  <!-- Folded-Ribbon AAT Monogram -->
+  <g transform="translate(18, 13) scale(0.16)">
+    <polygon fill="#8E320B" points="22.5,50 0,100 31,100 38,84.4"/>
+    <polygon fill="#C85A17" points="45,0 90,100 45,100 22.5,50"/>
+    <polygon fill="#8E320B" points="118.5,50 96,100 127,100 134,84.4"/>
+    <polygon fill="#C85A17" points="141,0 186,100 141,100 118.5,50"/>
+    <polygon fill="#C85A17" points="150,0 190,0 190,44 169.8,44"/>
+    <rect fill="#C85A17" x="195" y="0" width="30" height="100"/>
+    <polygon fill="#C85A17" points="230,0 274,0 230,44"/>
+  </g>
+  <text x="72" y="25.5" class="topbar-txt" fill="#1C1611">AAT CHRONICLE // VARIANT DOSSIER</text>
 
   <text x="742" y="25.5" text-anchor="end" class="mono-xs" fill="#7D6A56">SERIAL 616-004116-015236</text>
   <rect x="754" y="11" width="128" height="20" rx="10" fill="#E0F2E9" stroke="#9AD1B5" stroke-width="1"/>
@@ -52,13 +60,13 @@
   <!-- Telemetry 2x2 Grid -->
   <g transform="translate(28, 160)">
     <text x="0" y="10" class="field-label" fill="#A95B12">LOCATION</text>
-    <text x="0" y="29" class="field-val" fill="#1C1611">Tangerang / Jakarta, Indonesia</text>
+    <text x="0" y="29" class="field-val" fill="#1C1611">Indonesia</text>
 
     <text x="320" y="10" class="field-label" fill="#A95B12">GITHUB UPTIME</text>
-    <text x="320" y="29" class="field-val" fill="#1C1611">2 yrs, 10 mos</text>
+    <text x="320" y="29" class="field-val" fill="#1C1611">2 yrs, 10 mos, 12 days</text>
 
     <text x="0" y="57" class="field-label" fill="#A95B12">CORE FOCUS</text>
-    <text x="0" y="76" class="field-val" fill="#1C1611">Edge CV · Local LLM &amp; RAG · RPA</text>
+    <text x="0" y="76" class="field-val" fill="#1C1611">AI Automation · LLM &amp; RAG · Web · CV</text>
 
     <text x="320" y="57" class="field-label" fill="#A95B12">TOP LANGUAGES</text>
     <text x="320" y="76" class="field-val" fill="#1C1611">Python · Jupyter Notebook · C</text>

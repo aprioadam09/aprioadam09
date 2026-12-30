@@ -120,16 +120,33 @@ def format_uptime(created_at_iso: str) -> str:
     try:
         created = dt.datetime.fromisoformat(created_at_iso.replace("Z", "+00:00"))
     except ValueError:
-        return "4 yrs, 3 mos"
+        return "2 yrs, 10 mos, 15 days"
     now = dt.datetime.now(dt.timezone.utc)
-    months = (now.year - created.year) * 12 + (now.month - created.month)
-    if now.day < created.day:
+    if now <= created:
+        return "0 days"
+
+    years = now.year - created.year
+    months = now.month - created.month
+    days = now.day - created.day
+
+    if days < 0:
+        # Borrow days from the previous month
+        first_of_this_month = now.replace(day=1)
+        prev_month_last_day = (first_of_this_month - dt.timedelta(days=1)).day
+        days += prev_month_last_day
         months -= 1
-    months = max(1, months)
-    years, rem_months = divmod(months, 12)
-    if years == 0:
-        return f"{rem_months} mos"
-    return f"{years} yrs, {rem_months} mos"
+
+    if months < 0:
+        months += 12
+        years -= 1
+
+    parts = []
+    if years > 0:
+        parts.append(f"{years} {'yr' if years == 1 else 'yrs'}")
+    if months > 0 or years > 0:
+        parts.append(f"{months} {'mo' if months == 1 else 'mos'}")
+    parts.append(f"{days} {'day' if days == 1 else 'days'}")
+    return ", ".join(parts)
 
 
 def build_portrait_data_uri(mode: str) -> str:
@@ -331,9 +348,17 @@ def render_dossier_svg(stats: dict[str, Any], mode: str) -> str:
   <!-- Top Terminal Bar -->
   <path d="M 11 1 H 889 A 10 10 0 0 1 899 11 V 42 H 1 V 11 A 10 10 0 0 1 11 1 Z" fill="{palette['topbar']}"/>
   <line x1="1" y1="42" x2="899" y2="42" stroke="{palette['border']}" stroke-width="1"/>
-  <rect x="18" y="14" width="14" height="14" rx="2" fill="{palette['accent']}"/>
-  <text x="25" y="24.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="800" fill="{palette['bg']}">A</text>
-  <text x="42" y="25.5" class="topbar-txt" fill="{palette['text']}">AAT CHRONICLE // VARIANT DOSSIER</text>
+  <!-- Folded-Ribbon AAT Monogram -->
+  <g transform="translate(18, 13) scale(0.16)">
+    <polygon fill="#8E320B" points="22.5,50 0,100 31,100 38,84.4"/>
+    <polygon fill="{palette['accent']}" points="45,0 90,100 45,100 22.5,50"/>
+    <polygon fill="#8E320B" points="118.5,50 96,100 127,100 134,84.4"/>
+    <polygon fill="{palette['accent']}" points="141,0 186,100 141,100 118.5,50"/>
+    <polygon fill="{palette['accent']}" points="150,0 190,0 190,44 169.8,44"/>
+    <rect fill="{palette['accent']}" x="195" y="0" width="30" height="100"/>
+    <polygon fill="{palette['accent']}" points="230,0 274,0 230,44"/>
+  </g>
+  <text x="72" y="25.5" class="topbar-txt" fill="{palette['text']}">AAT CHRONICLE // VARIANT DOSSIER</text>
 
   <text x="742" y="25.5" text-anchor="end" class="mono-xs" fill="{palette['dim']}">SERIAL 616-004116-015236</text>
   <rect x="754" y="11" width="128" height="20" rx="10" fill="{palette['pill_bg']}" stroke="{palette['pill_border']}" stroke-width="1"/>
@@ -354,13 +379,13 @@ def render_dossier_svg(stats: dict[str, Any], mode: str) -> str:
   <!-- Telemetry 2x2 Grid -->
   <g transform="translate(28, 160)">
     <text x="0" y="10" class="field-label" fill="{palette['accent_soft']}">LOCATION</text>
-    <text x="0" y="29" class="field-val" fill="{palette['text']}">Tangerang / Jakarta, Indonesia</text>
+    <text x="0" y="29" class="field-val" fill="{palette['text']}">Indonesia</text>
 
     <text x="320" y="10" class="field-label" fill="{palette['accent_soft']}">GITHUB UPTIME</text>
     <text x="320" y="29" class="field-val" fill="{palette['text']}">{uptime}</text>
 
     <text x="0" y="57" class="field-label" fill="{palette['accent_soft']}">CORE FOCUS</text>
-    <text x="0" y="76" class="field-val" fill="{palette['text']}">Edge CV · Local LLM &amp; RAG · RPA</text>
+    <text x="0" y="76" class="field-val" fill="{palette['text']}">AI Automation · LLM &amp; RAG · Web · CV</text>
 
     <text x="320" y="57" class="field-label" fill="{palette['accent_soft']}">TOP LANGUAGES</text>
     <text x="320" y="76" class="field-val" fill="{palette['text']}">{top_langs}</text>

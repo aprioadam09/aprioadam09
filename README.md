@@ -7,25 +7,27 @@
 <h1 align="center">Aprio Adam Triansyah</h1>
 
 <p align="center">
-  AI &amp; Automation Engineer building practical edge computer vision, local LLM pipelines, and full-stack web systems.
+  AI &amp; Automation Engineer building LLM workflows, local RAG systems, full-stack web apps, and edge computer vision.
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/aprioadamtriansyah"><strong>LinkedIn</strong></a>
+  <a href="https://your-portfolio-url"><strong>Portfolio</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/aprioadamtriansyah">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://instagram.com/your_instagram">Instagram</a>
   &nbsp;&middot;&nbsp;
   <a href="mailto:aprioadam09@gmail.com">Email</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/aprioadam09?tab=repositories">Repositories</a>
 </p>
 
 ---
 
 ## About me
 
-- Computer Systems &amp; AI Engineer based in Tangerang / Jakarta, Indonesia, graduated from Universitas Prasetiya Mulya.
-- Focused on turning applied machine learning into lightweight, deployable products across Edge CV (`ONNX` / `TFLite` / `MediaPipe`), local RAG pipelines, and enterprise RPA automation.
-- 2nd Place Winner at the IAIS &amp; Sari Teknologi AI-Driven Bot Competition (multi-task facial attribute CNN trained on 55k+ images).
-- Prefer clean engineering, reproducible benchmarks, and software that runs fast on real hardware.
+- AI &amp; Automation Engineer based in Indonesia, graduated from Universitas Prasetiya Mulya.
+- Focused on building practical AI automation, LLM / RAG pipelines (`Ollama`, `Qdrant`, `FastAPI`, `n8n`), and modern full-stack web applications (`Next.js`, `TypeScript`).
+- Also experienced in Edge Computer Vision (`ONNX`, `TFLite`, `MediaPipe`) and 2nd Place Winner at the IAIS &amp; Sari Teknologi AI-Driven Bot Competition.
+- Prefer clean engineering, reproducible systems, and software that solves real operational bottlenecks.
 
 ## Selected projects
 
@@ -70,9 +72,9 @@
 
 ## Languages and tools
 
-- **AI &amp; Edge CV:** Python, PyTorch, TensorFlow, ONNX, TFLite, OpenCV, MediaPipe, YOLO
-- **LLM &amp; Data:** Ollama, Qdrant, FastAPI, PostgreSQL, Supabase, Neon, SQLite, MySQL
-- **Web &amp; Automation:** TypeScript, JavaScript, Next.js, React, Tailwind CSS, n8n, Playwright, Docker
+- **AI Automation &amp; LLM:** Python, Ollama, Qdrant, FastAPI, n8n, LangChain / RAG, Gemini API
+- **Web &amp; Data:** TypeScript, JavaScript, Next.js, React, Tailwind CSS, PostgreSQL, Supabase, Neon, Docker, Playwright
+- **Computer Vision &amp; Edge:** PyTorch, TensorFlow, ONNX, TFLite, OpenCV, MediaPipe, YOLO
 - **Embedded &amp; IoT:** C, C++, ESP32, Arduino, Raspberry Pi, PLC / CODESYS
 
 ## GitHub activity
@@ -88,5 +90,5 @@
 </p>
 
 <p align="center">
-  <em>Open to full-time roles and engineering collaborations in AI Engineering, Edge CV, RPA, and Full-Stack Web.</em>
+  <em>Open to full-time roles and engineering collaborations in AI Automation, LLM Engineering, and Full-Stack Web.</em>
 </p>
