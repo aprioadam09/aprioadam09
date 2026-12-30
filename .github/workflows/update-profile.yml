@@ -1,0 +1,49 @@
+name: Update GitHub Profile SVGs
+
+on:
+  schedule:
+    # Runs daily at 01:00 UTC (08:00 WIB / GMT+7)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow
+        run: python -m pip install --upgrade pip pillow
+
+      - name: Generate TVA Dossier SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_dossier.py
+
+      - name: Generate Block Breaker Contribution SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_breakout.py
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/dossier-dark.svg assets/dossier-light.svg assets/breakout-dark.svg assets/breakout-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(profile): refresh dossier and block breaker SVGs"
+            git push
+          else
+            echo "No SVG changes to commit."
+          fi
