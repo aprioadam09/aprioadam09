@@ -280,10 +280,10 @@ def render_dossier_svg(stats: dict[str, Any], mode: str) -> str:
   <text x="25" y="24.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="800" fill="{palette['bg']}">A</text>
   <text x="42" y="25.5" class="topbar-txt" fill="{palette['text']}">AAT CHRONICLE // VARIANT DOSSIER</text>
 
-  <text x="612" y="25.5" class="mono-xs" fill="{palette['dim']}">SERIAL 616-004116-015236</text>
-  <rect x="772" y="11" width="108" height="20" rx="10" fill="{palette['pill_bg']}" stroke="{palette['pill_border']}" stroke-width="1"/>
-  <circle cx="786" cy="21" r="3.5" fill="{palette['green']}" class="live-dot"/>
-  <text x="796" y="24.5" class="mono-xs" fill="{palette['green']}">ONLINE · GMT+7</text>
+  <text x="742" y="25.5" text-anchor="end" class="mono-xs" fill="{palette['dim']}">SERIAL 616-004116-015236</text>
+  <rect x="754" y="11" width="128" height="20" rx="10" fill="{palette['pill_bg']}" stroke="{palette['pill_border']}" stroke-width="1"/>
+  <circle cx="768" cy="21" r="3.5" fill="{palette['green']}" class="live-dot"/>
+  <text x="778" y="24.5" class="mono-xs" fill="{palette['green']}">ONLINE · GMT+7</text>
 
   <!-- Left Identity Header -->
   <text x="28" y="92" class="title" fill="{palette['text']}">APRIO ADAM TRIANSYAH</text>
