@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="https://your-portfolio-url"><strong>Portfolio</strong></a>
+  <a href="https://aprioadam.my.id"><strong>Portfolio</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="https://www.linkedin.com/in/aprioadamtriansyah">LinkedIn</a>
   &nbsp;&middot;&nbsp;
-  <a href="https://instagram.com/your_instagram">Instagram</a>
+  <a href="https://instagram.com/aprioadam09">Instagram</a>
   &nbsp;&middot;&nbsp;
   <a href="mailto:aprioadam09@gmail.com">Email</a>
 </p>

@@ -35,6 +35,10 @@ def _http_json(url: str, payload: dict[str, Any] | None = None) -> dict[str, Any
         return json.loads(resp.read().decode("utf-8"))
 
 
+EXCLUDED_LANGUAGES = {"Jupyter Notebook", "C", "HTML", "CSS", "Shell", "Makefile"}
+DEFAULT_TOP_LANGS = "Python · TypeScript · JavaScript"
+
+
 def fetch_github_stats() -> dict[str, Any]:
     """Fetch live GitHub metrics via GraphQL (with token) or public REST API fallback."""
     stats = {
@@ -43,7 +47,7 @@ def fetch_github_stats() -> dict[str, Any]:
         "stars": 12,
         "followers": 10,
         "created_at": "2022-09-01T00:00:00Z",
-        "top_langs": "Python · TypeScript · Next.js",
+        "top_langs": DEFAULT_TOP_LANGS,
     }
 
     if TOKEN:
@@ -78,17 +82,21 @@ def fetch_github_stats() -> dict[str, Any]:
             for node in repo_nodes:
                 total_stars += node.get("stargazerCount", 0)
                 lang = (node.get("primaryLanguage") or {}).get("name")
-                if lang:
+                if lang and lang not in EXCLUDED_LANGUAGES:
                     lang_counts[lang] = lang_counts.get(lang, 0) + 1
             top_langs = [k for k, _ in sorted(lang_counts.items(), key=lambda kv: -kv[1])[:3]]
+            for fallback_lang in ("Python", "TypeScript", "JavaScript"):
+                if len(top_langs) >= 3:
+                    break
+                if fallback_lang not in top_langs:
+                    top_langs.append(fallback_lang)
             cc = user["contributionsCollection"]
             stats["repos"] = user["repositories"]["totalCount"]
             stats["stars"] = total_stars
             stats["followers"] = user["followers"]["totalCount"]
             stats["commits"] = cc["totalCommitContributions"] + cc["restrictedContributionsCount"]
             stats["created_at"] = user["createdAt"]
-            if top_langs:
-                stats["top_langs"] = " · ".join(top_langs)
+            stats["top_langs"] = " · ".join(top_langs[:3])
             return stats
         except Exception as exc:
             print(f"[dossier] GraphQL fetch failed, falling back to REST: {exc}")
@@ -104,12 +112,16 @@ def fetch_github_stats() -> dict[str, Any]:
             stats["stars"] = sum(r.get("stargazers_count", 0) for r in repos)
             lang_counts: dict[str, int] = {}
             for r in repos:
-                if not r.get("fork") and r.get("language"):
-                    lang = r["language"]
+                lang = r.get("language")
+                if not r.get("fork") and lang and lang not in EXCLUDED_LANGUAGES:
                     lang_counts[lang] = lang_counts.get(lang, 0) + 1
             top_langs = [k for k, _ in sorted(lang_counts.items(), key=lambda kv: -kv[1])[:3]]
-            if top_langs:
-                stats["top_langs"] = " · ".join(top_langs)
+            for fallback_lang in ("Python", "TypeScript", "JavaScript"):
+                if len(top_langs) >= 3:
+                    break
+                if fallback_lang not in top_langs:
+                    top_langs.append(fallback_lang)
+            stats["top_langs"] = " · ".join(top_langs[:3])
     except Exception as exc:
         print(f"[dossier] REST fetch failed, using defaults: {exc}")
 

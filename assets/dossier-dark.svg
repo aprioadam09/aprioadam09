@@ -69,7 +69,7 @@
     <text x="0" y="76" class="field-val" fill="#F3EAD9">AI Automation · LLM &amp; RAG · Web · CV</text>
 
     <text x="320" y="57" class="field-label" fill="#F3A01E">TOP LANGUAGES</text>
-    <text x="320" y="76" class="field-val" fill="#F3EAD9">Python · Jupyter Notebook · C</text>
+    <text x="320" y="76" class="field-val" fill="#F3EAD9">Python · C++ · Processing</text>
   </g>
 
   <!-- 4-Card Phosphor Metric Strip -->
