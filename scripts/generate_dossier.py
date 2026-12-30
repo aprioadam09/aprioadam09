@@ -133,24 +133,12 @@ def format_uptime(created_at_iso: str) -> str:
 
 
 def build_portrait_data_uri(mode: str) -> str:
-    """Resize and grade portrait.jpg into a compact base64 JPEG tailored to dark/light theme."""
+    """Resize portrait.jpg into a compact base64 JPEG matching the TVA ID card 276x360 frame."""
     if not PORTRAIT_PATH.exists():
         return ""
     img = Image.open(PORTRAIT_PATH).convert("RGB")
-    img = ImageOps.fit(img, (216, 224), method=Image.Resampling.LANCZOS, centering=(0.5, 0.22))
-
-    if mode == "dark":
-        # Subtle warm CRT tone so the photo harmonizes with #14100C & #EE7D26
-        img = ImageEnhance.Contrast(img).enhance(1.06)
-        img = ImageEnhance.Color(img).enhance(0.82)
-        warm = Image.new("RGB", img.size, (34, 22, 12))
-        img = Image.blend(img, warm, 0.12)
-    else:
-        # Clean editorial warm-paper tone for Manila Paper light mode
-        img = ImageEnhance.Contrast(img).enhance(1.04)
-        img = ImageEnhance.Color(img).enhance(0.88)
-        paper = Image.new("RGB", img.size, (246, 239, 226))
-        img = Image.blend(img, paper, 0.06)
+    img = ImageOps.fit(img, (207, 270), method=Image.Resampling.LANCZOS, centering=(0.5, 0.22))
+    img = ImageEnhance.Contrast(img).enhance(1.04)
 
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=82, optimize=True)
@@ -224,22 +212,93 @@ def render_dossier_svg(stats: dict[str, Any], mode: str) -> str:
 
     metric_cards = []
     for idx, (num, label, val) in enumerate(metrics):
-        x = 28 + idx * 146
+        x = 28 + idx * 154
         metric_cards.append(
             f"""
-    <g transform="translate({x}, 256)">
-      <rect width="136" height="72" rx="4" fill="{palette['card']}" stroke="{palette['border']}" stroke-width="1"/>
-      <rect x="0" y="0" width="3" height="72" rx="1.5" fill="{palette['accent']}"/>
+    <g transform="translate({x}, 258)">
+      <rect width="144" height="74" rx="4" fill="{palette['card']}" stroke="{palette['border']}" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="74" rx="1.5" fill="{palette['accent']}"/>
       <text x="14" y="21" class="mono-xs" fill="{palette['dim']}">{num} // {label}</text>
-      <text x="14" y="54" class="metric-val" fill="{palette['text']}">{val}</text>
+      <text x="14" y="55" class="metric-val" fill="{palette['text']}">{val}</text>
     </g>"""
         )
 
-    photo_block = (
-        f'<image href="{portrait_uri}" x="646" y="72" width="216" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)"/>'
+    card_photo = (
+        f'<image href="{portrait_uri}" x="162" y="430" width="276" height="360" preserveAspectRatio="xMidYMid slice"/>'
         if portrait_uri
-        else f'<rect x="646" y="72" width="216" height="224" fill="{palette["card"]}"/>'
+        else '<rect x="162" y="430" width="276" height="360" fill="#1C2233"/>'
     )
+
+    tva_id_card = f"""
+  <!-- Right Panel: 1:1 Authentic TVA ID Card -->
+  <g clip-path="url(#idcard-clip)">
+    <svg x="674" y="56" width="190" height="285" viewBox="0 0 600 900">
+      <defs>
+        <clipPath id="tva-photo-clip">
+          <rect x="162" y="430" width="276" height="360" rx="2"/>
+        </clipPath>
+        <radialGradient id="tva-photo-vig" cx="50%" cy="42%" r="68%">
+          <stop offset="55%" stop-color="#111520" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#111520" stop-opacity="0.58"/>
+        </radialGradient>
+      </defs>
+      <rect width="600" height="900" fill="#111520"/>
+      <rect x="4" y="0" width="14" height="900" fill="#EE7D26"/>
+      <rect x="582" y="0" width="14" height="900" fill="#EE7D26"/>
+      <path d="M 33 0 V 200 L 29 208 V 900" fill="none" stroke="#EE7D26" stroke-width="4"/>
+      <path d="M 567 0 V 200 L 571 208 V 900" fill="none" stroke="#EE7D26" stroke-width="4"/>
+      <path d="M 54 0 V 44 L 72 60 V 188 L 48 214" fill="none" stroke="#EE7D26" stroke-width="2.5" opacity="0.85"/>
+      <path d="M 546 0 V 44 L 528 60 V 188 L 552 214" fill="none" stroke="#EE7D26" stroke-width="2.5" opacity="0.85"/>
+      <path d="M 72 90 H 104 L 124 112" fill="none" stroke="#C89B74" stroke-width="1.8" opacity="0.7"/>
+      <path d="M 528 90 H 496 L 476 112" fill="none" stroke="#C89B74" stroke-width="1.8" opacity="0.7"/>
+      <rect x="92" y="0" width="416" height="78" fill="#EE7D26"/>
+      <rect x="128" y="10" width="344" height="44" fill="#111520"/>
+      <text x="300" y="39" text-anchor="middle" fill="#D4A67A" font-family="'Segoe UI', 'Arial Narrow', sans-serif" font-size="22" font-weight="600" letter-spacing="2.8">APRIO ADAM TRIANSYAH</text>
+      <line x1="72" y1="134" x2="528" y2="134" stroke="#EE7D26" stroke-width="2.5"/>
+      <text x="300" y="121" text-anchor="middle" fill="#C89B74" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="600" letter-spacing="3.0">616-004116-015236</text>
+      <path fill="#EE7D26" d="M 118 148 H 482 Q 514 148 514 180 V 194 Q 514 236 556 264 V 808 L 512 852 V 392 Q 512 362 482 362 H 118 Q 88 362 88 392 V 852 L 44 808 V 264 Q 86 236 86 194 V 180 Q 86 148 118 148 Z"/>
+      <g transform="translate(119, 186) scale(1.32)">
+        <path fill="#111520" fill-rule="evenodd" d="M 45,0 L 90,100 H 45 L 38.2,84.9 L 31.4,100 H 0 L 45,0 Z M 22.5,66.7 L 10.65,93.0 H 27.65 L 31.0,85.6 Z"/>
+        <path fill="#111520" fill-rule="evenodd" d="M 141,0 L 186,100 H 141 L 134.2,84.9 L 127.4,100 H 96 L 141,0 Z M 118.5,66.7 L 106.65,93.0 H 123.65 L 127.0,85.6 Z"/>
+        <polygon fill="#111520" points="150,0 190,0 190,44 169.8,44"/>
+        <rect fill="#111520" x="195" y="0" width="30" height="100"/>
+        <polygon fill="#111520" points="230,0 274,0 230,44"/>
+      </g>
+      <g clip-path="url(#tva-photo-clip)">
+        {card_photo}
+        <rect x="162" y="430" width="276" height="360" fill="url(#tva-photo-vig)"/>
+      </g>
+      <rect x="162" y="430" width="276" height="360" fill="none" stroke="#242A3A" stroke-width="1.5"/>
+      <g fill="#EE7D26">
+        <polygon points="108,496 126,496 126,515"/>
+        <polygon points="108,521 108,540 126,540"/>
+        <polygon points="108,546 126,546 126,565"/>
+        <polygon points="108,571 108,590 126,590"/>
+        <polygon points="108,596 126,596 126,615"/>
+        <polygon points="108,621 108,640 126,640"/>
+        <polygon points="108,646 126,646 126,665"/>
+        <polygon points="108,671 108,690 126,690"/>
+        <polygon points="108,696 126,696 126,715"/>
+        <polygon points="108,721 108,740 126,740"/>
+        <polygon points="474,496 492,496 492,515"/>
+        <polygon points="474,521 474,540 492,540"/>
+        <polygon points="474,546 492,546 492,565"/>
+        <polygon points="474,571 474,590 492,590"/>
+        <polygon points="474,596 492,596 492,615"/>
+        <polygon points="474,621 474,640 492,640"/>
+        <polygon points="474,646 492,646 492,665"/>
+        <polygon points="474,671 474,690 492,690"/>
+        <polygon points="474,696 492,696 492,715"/>
+        <polygon points="474,721 474,740 492,740"/>
+      </g>
+      <rect x="290" y="834" width="20" height="66" rx="3" fill="#EE7D26"/>
+      <path fill="#EE7D26" d="M 146 838 Q 146 834 150 834 H 204 L 222 848 H 254 Q 258 848 258 852 V 856 Q 258 860 254 860 H 150 Q 146 860 146 856 Z"/>
+      <path fill="#EE7D26" d="M 146 876 Q 146 868 154 868 H 250 Q 258 868 258 876 V 900 H 146 Z"/>
+      <path fill="#EE7D26" d="M 454 838 Q 454 834 450 834 H 396 L 378 848 H 346 Q 342 848 342 852 V 856 Q 342 860 346 860 H 450 Q 454 860 454 856 Z"/>
+      <path fill="#EE7D26" d="M 454 876 Q 454 868 446 868 H 350 Q 342 868 342 876 V 900 H 454 Z"/>
+    </svg>
+  </g>
+  <rect x="674" y="56" width="190" height="285" rx="8" fill="none" stroke="{palette['accent']}" stroke-opacity="0.55" stroke-width="1.5"/>"""
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="356" viewBox="0 0 900 356" role="img" aria-label="Aprio Adam Triansyah TVA Variant Dossier">
   <defs>
@@ -260,13 +319,9 @@ def render_dossier_svg(stats: dict[str, Any], mode: str) -> str:
     <pattern id="crt-scan" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="1" fill="{palette['text']}" fill-opacity="{palette['scan_op']}"/>
     </pattern>
-    <clipPath id="portrait-clip">
-      <rect x="646" y="72" width="216" height="224" rx="4"/>
+    <clipPath id="idcard-clip">
+      <rect x="674" y="56" width="190" height="285" rx="8"/>
     </clipPath>
-    <radialGradient id="photo-vig" cx="50%" cy="42%" r="68%">
-      <stop offset="58%" stop-color="{palette['vig']}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="{palette['vig']}" stop-opacity="0.52"/>
-    </radialGradient>
   </defs>
 
   <!-- Outer Chassis -->
@@ -293,7 +348,7 @@ def render_dossier_svg(stats: dict[str, Any], mode: str) -> str:
   <text x="274" y="119" class="mono-xs" fill="{palette['muted']}">@{USERNAME}</text>
 
   <!-- Divider -->
-  <line x1="28" y1="142" x2="602" y2="142" stroke="{palette['border_soft']}" stroke-width="1"/>
+  <line x1="28" y1="142" x2="634" y2="142" stroke="{palette['border_soft']}" stroke-width="1"/>
   <line x1="28" y1="142" x2="112" y2="142" stroke="{palette['accent']}" stroke-width="2"/>
 
   <!-- Telemetry 2x2 Grid -->
@@ -301,32 +356,20 @@ def render_dossier_svg(stats: dict[str, Any], mode: str) -> str:
     <text x="0" y="10" class="field-label" fill="{palette['accent_soft']}">LOCATION</text>
     <text x="0" y="29" class="field-val" fill="{palette['text']}">Tangerang / Jakarta, Indonesia</text>
 
-    <text x="304" y="10" class="field-label" fill="{palette['accent_soft']}">GITHUB UPTIME</text>
-    <text x="304" y="29" class="field-val" fill="{palette['text']}">{uptime}</text>
+    <text x="320" y="10" class="field-label" fill="{palette['accent_soft']}">GITHUB UPTIME</text>
+    <text x="320" y="29" class="field-val" fill="{palette['text']}">{uptime}</text>
 
     <text x="0" y="57" class="field-label" fill="{palette['accent_soft']}">CORE FOCUS</text>
     <text x="0" y="76" class="field-val" fill="{palette['text']}">Edge CV · Local LLM &amp; RAG · RPA</text>
 
-    <text x="304" y="57" class="field-label" fill="{palette['accent_soft']}">TOP LANGUAGES</text>
-    <text x="304" y="76" class="field-val" fill="{palette['text']}">{top_langs}</text>
+    <text x="320" y="57" class="field-label" fill="{palette['accent_soft']}">TOP LANGUAGES</text>
+    <text x="320" y="76" class="field-val" fill="{palette['text']}">{top_langs}</text>
   </g>
 
   <!-- 4-Card Phosphor Metric Strip -->
   {''.join(metric_cards)}
 
-  <!-- Right Panel: TVA ID Photo Scanner Frame -->
-  <rect x="634" y="60" width="240" height="268" rx="6" fill="{palette['surface']}" stroke="{palette['border']}" stroke-width="1.2"/>
-  {photo_block}
-  <rect x="646" y="72" width="216" height="224" rx="4" fill="url(#photo-vig)"/>
-  <rect x="646" y="72" width="216" height="224" rx="4" fill="url(#crt-scan)"/>
-
-  <!-- Corner Reticle Ticks -->
-  <path d="M 652 86 V 78 H 660 M 848 78 H 856 V 86 M 652 282 V 290 H 660 M 848 290 H 856 V 282"
-        fill="none" stroke="{palette['accent']}" stroke-width="2" stroke-linecap="square"/>
-
-  <!-- Scanner Footer -->
-  <text x="646" y="315" class="mono-xs" fill="{palette['muted']}">ID // AAT-09</text>
-  <text x="862" y="315" text-anchor="end" class="mono-xs" fill="{palette['accent']}">VERIFIED</text>
+  {tva_id_card}
 </svg>
 """
 
